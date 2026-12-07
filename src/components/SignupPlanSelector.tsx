@@ -85,7 +85,7 @@ function SignupPlanSelectorInner() {
               type="button"
               aria-pressed={cycle === "monthly"}
               onClick={() => setCycle("monthly")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
+              className={`px-4 py-1.5 pointer-coarse:min-h-10 rounded-lg text-sm font-semibold transition-colors ${
                 cycle === "monthly"
                   ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
@@ -97,7 +97,7 @@ function SignupPlanSelectorInner() {
               type="button"
               aria-pressed={cycle === "yearly"}
               onClick={() => setCycle("yearly")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-2 ${
+              className={`px-4 py-1.5 pointer-coarse:min-h-10 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-2 ${
                 cycle === "yearly"
                   ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
@@ -114,7 +114,7 @@ function SignupPlanSelectorInner() {
       </div>
 
       {/* 3 Selectable Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-6 lg:max-w-none lg:grid-cols-3">
         {PRICING_PLANS.map((plan) => {
           const isSelected = plan.id === selectedId;
           const live = livePlans[plan.id];

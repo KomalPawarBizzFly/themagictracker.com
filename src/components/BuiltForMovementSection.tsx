@@ -11,9 +11,9 @@ import { LoopVideo } from "@/components/LoopVideo";
 
 export function BuiltForMovementSection() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="surface-tint section-y">
       <div className="container-x">
-        <Reveal className="text-center max-w-[720px] mx-auto mb-12 space-y-3">
+        <Reveal variant="group" className="text-center max-w-[720px] mx-auto mb-8 space-y-3">
           <span className="eyebrow-pill">
             <span className="eyebrow-dot" />
             Built for movement
@@ -47,7 +47,7 @@ export function BuiltForMovementSection() {
                 ["02", "Completed monthly Printer service"],
                 ["03", "Verified MON-0118 via QR field scan"],
               ].map(([num, label]) => (
-                <li key={num} className="group/row relative flex items-center gap-4 pb-6 last:pb-0 lg:pb-14">
+                <li key={num} className="group/row relative flex items-center gap-4 pb-4 last:pb-0 lg:pb-14">
                   <span aria-hidden="true" className="absolute left-5 top-[calc(50%-0.75rem)] lg:top-[calc(50%-1.75rem)] h-full w-px bg-[var(--border-strong)] group-last/row:hidden" />
                   <span className="relative w-10 h-10 shrink-0 rounded-full bg-[var(--accent-soft)] font-mono font-bold text-[var(--accent-deep)] flex items-center justify-center">
                     {num}

@@ -12,7 +12,7 @@
 
 @theme {
   --font-sans: "Twemoji Country Flags", "Google Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Twemoji Country Flags", "Google Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Twemoji Country Flags", var(--font-manrope), "Google Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-brand-green: #10a874;
@@ -36,23 +36,23 @@
   --acc-d: #3DD598;
   --acc-fg-l: #0F1113;
   --acc-fg-d: #0F1113;
-  --acc-fill-l: #3DD598;
+  --acc-fill-l: #067a55;
   --acc-fill-d: #3DD598;
-  --acc-fill-fg-l: #0F1113;
+  --acc-fill-fg-l: #ffffff;
   --acc-fill-fg-d: #0F1113;
 
   --acc: var(--acc-l);
   --acc-fg: var(--acc-fg-l);
   --acc-fill: var(--acc-fill-l);
   --acc-fill-fg: var(--acc-fill-fg-l);
-  --acc-fill-hover: #2bc689;
+  --acc-fill-hover: #056345;
   --brand-ink: #0a1d3c;
   /* Brand system: navy ink, a blue secondary and the emerald accent. */
   --brand-navy: #0a1d3c;
   --brand-blue: #1d4ed8;
   --brand-blue-soft: #e8efff;
   --grad-brand: linear-gradient(120deg, #0a1d3c 0%, #1d4ed8 55%, #10a874 100%);
-  --grad-text: linear-gradient(100deg, #1d4ed8 0%, #0e8f6a 60%, #10a874 100%);
+  --grad-text: linear-gradient(100deg, #1e40af 0%, #0e7490 55%, #067a55 100%);
   --shadow-header: 0 1px 8px rgba(10, 29, 60, 0.06);
 
   --bg-main: #ffffff;
@@ -83,7 +83,8 @@
   --shadow-elevated: 0 24px 60px -24px rgba(10, 29, 60, 0.22);
 }
 
-html.dark {
+html.dark,
+.site-footer {
   color-scheme: dark;
   --acc: var(--acc-d);
   --acc-fg: var(--acc-fg-d);
@@ -270,13 +271,18 @@ html.dark .sec-band::before {
   z-index: 1;
 }
 
-/* Footer: the same section surface and brand glows as .sec-band. */
+/* Footer: a deep navy base in both themes (tokens come from the dark set). */
 .site-footer {
   background:
-    radial-gradient(45% 40% at 8% 0%, rgba(16, 168, 116, 0.07), transparent 70%),
-    radial-gradient(40% 45% at 94% 100%, rgba(29, 78, 216, 0.06), transparent 70%),
-    var(--bg-section);
+    radial-gradient(55rem 24rem at 12% 0%, rgba(37, 99, 235, 0.16), transparent 65%),
+    radial-gradient(45rem 24rem at 92% 100%, rgba(16, 168, 116, 0.12), transparent 65%),
+    #081122;
   border-top: 1px solid var(--border-subtle);
+}
+html.dark .site-footer {
+  background:
+    radial-gradient(55rem 24rem at 12% 0%, rgba(37, 99, 235, 0.1), transparent 65%),
+    #050914;
 }
 
 .card-enterprise {
@@ -300,10 +306,10 @@ html.dark .sec-band::before {
 }
 
 .hero-h1 {
-  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  font-size: clamp(2.7rem, 5.5vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
 .hero-lead {
@@ -313,10 +319,10 @@ html.dark .sec-band::before {
 }
 
 .section-h2 {
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-size: clamp(2.05rem, 5vw, 4.1rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
 }
 
 .section-lead {
@@ -425,7 +431,7 @@ html.dark .sec-band::before {
     background-color: var(--acc-fill-hover);
     color: var(--acc-fill-fg);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -10px rgba(61, 213, 152, 0.45);
+    box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--acc-fill) 60%, transparent);
   }
 }
 
@@ -909,23 +915,8 @@ main section {
   transform-origin: bottom center;
 }
 
-@keyframes tag-settle {
-  from {
-    transform: rotateX(-18deg) rotateY(-220deg);
-  }
-  to {
-    transform: rotateX(-18deg) rotateY(32deg);
-  }
-}
-
-.tag-settle {
-  transform: rotateX(-18deg) rotateY(32deg);
-  animation: tag-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-enter,
-  .tag-settle {
+  .hero-enter {
     animation: none;
   }
 }
@@ -961,19 +952,6 @@ main section {
     0 2px 3px rgba(10, 29, 60, 0.06),
     0 12px 18px -10px rgba(10, 29, 60, 0.2),
     0 28px 36px -24px rgba(10, 29, 60, 0.35);
-}
-.hero-tag-mount {
-  position: absolute;
-  bottom: -9px;
-  left: 50%;
-  width: 4rem;
-  height: 9px;
-  transform: translateX(-50%);
-  border: 1px solid var(--border-strong);
-  border-bottom: 0;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background: linear-gradient(to bottom, var(--bg-card-elevated), var(--bg-muted));
-  box-shadow: inset 0 2px 0 var(--accent);
 }
 .hero-floor {
   position: absolute;
@@ -1175,38 +1153,14 @@ html.dark .hero-floor {
   caret-color: var(--text-primary);
 }
 
-/* Receding grid floor in the brand accent, drifting toward the viewer. */
-@keyframes auth-floor-drift {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 0 48px;
-  }
-}
-
+/* Receding grid floor in the brand accent. */
 .auth-floor {
   transform: rotateX(68deg);
   background-image:
     linear-gradient(rgba(16, 168, 116, 0.28) 1px, transparent 1px),
     linear-gradient(90deg, rgba(29, 78, 216, 0.2) 1px, transparent 1px);
   background-size: 48px 48px;
-  animation: auth-floor-drift 3.2s linear infinite;
-  opacity: 0.5;
-}
-
-@keyframes auth-cube-spin {
-  from {
-    transform: rotateX(-22deg) rotateY(0deg);
-  }
-  to {
-    transform: rotateX(-22deg) rotateY(360deg);
-  }
-}
-
-.auth-cube {
-  transform: rotateX(-22deg) rotateY(35deg);
-  animation: auth-cube-spin 16s linear infinite;
+  opacity: 0.3;
 }
 
 /* Brand-panel copy rises in; the form card settles in with a slight 3D tip. */
@@ -1232,8 +1186,6 @@ html.dark .hero-floor {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-floor,
-  .auth-cube,
   .auth-rise,
   .auth-card-in {
     animation: none;
@@ -1293,31 +1245,363 @@ html.dark .hero-floor {
 }
 
 /* Scroll reveal (see Reveal in MotionPrimitives). Without JavaScript the
-   attribute is never set, so content is simply visible. */
-[data-reveal="hidden"] {
+   attribute is never set, so content is simply visible. Entrances are
+   animations filled backwards only, so nothing is left on the element
+   afterwards and its own hover transitions and transforms keep working. */
+:root {
+  --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --reveal-time: 0.7s;
+  --reveal-step: 80ms;
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 var(--reveal-y, 16px); }
+}
+@keyframes reveal-heading {
+  from { opacity: 0; translate: 0 20px; clip-path: inset(-0.2em -0.2em 100% -0.2em); }
+  to { clip-path: inset(-0.2em -0.2em -0.2em -0.2em); }
+}
+@keyframes reveal-media {
+  from { opacity: 0; translate: 0 24px; scale: 0.97; clip-path: inset(10% 3% 0 3% round 24px); }
+  to { clip-path: inset(-12% -12% -12% -12% round 24px); }
+}
+
+/* Waiting below the viewport. */
+[data-reveal="hidden"]:is([data-variant="up"], [data-variant="media"]),
+[data-reveal="hidden"]:is([data-variant="group"], [data-variant="stagger"]) > * {
   opacity: 0;
-  transform: translateY(16px);
 }
-[data-reveal="shown"] {
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+
+/* Entered. */
+[data-reveal="shown"]:is([data-variant="up"], [data-variant="media"]) {
+  animation: reveal-up var(--reveal-time) var(--reveal-ease) var(--reveal-delay, 0ms) backwards;
 }
+[data-reveal="shown"][data-variant="media"] {
+  animation-name: reveal-media;
+  animation-duration: 0.85s;
+}
+[data-reveal="shown"]:is([data-variant="group"], [data-variant="stagger"]) > * {
+  animation: reveal-up var(--reveal-time) var(--reveal-ease) backwards;
+  animation-delay: calc(var(--reveal-delay, 0ms) + var(--n, 0) * var(--reveal-step));
+}
+[data-reveal="shown"][data-variant="group"] > :is(h1, h2) {
+  animation-name: reveal-heading;
+  animation-duration: 0.85s;
+}
+[data-reveal] > :nth-child(2) { --n: 1; }
+[data-reveal] > :nth-child(3) { --n: 2; }
+[data-reveal] > :nth-child(4) { --n: 3; }
+[data-reveal] > :nth-child(5) { --n: 4; }
+[data-reveal] > :nth-child(6) { --n: 5; }
+[data-reveal] > :nth-child(n + 7) { --n: 6; }
+
+/* Quieter version for pricing, tables, FAQs, forms and legal text. */
+.motion-subtle { --reveal-y: 6px; --reveal-time: 0.45s; --reveal-step: 40ms; }
+.motion-subtle [data-reveal="shown"][data-variant="group"] > :is(h1, h2),
+.motion-subtle [data-reveal="shown"][data-variant="media"] {
+  animation-name: reveal-up;
+  animation-duration: var(--reveal-time);
+}
+
+/* Phones: shorter travel and tighter sequencing. */
+@media (max-width: 639px) {
+  :root { --reveal-step: 60ms; }
+  [data-reveal] { --reveal-y: 12px; }
+  .motion-subtle [data-reveal] { --reveal-y: 6px; }
+}
+
 /* Keyboard users never land on invisible content. */
-[data-reveal="hidden"]:focus-within {
-  opacity: 1;
-  transform: none;
+[data-reveal="hidden"]:focus-within,
+[data-reveal="hidden"]:focus-within > * {
+  opacity: 1 !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    animation: none !important;
   }
 }
 @media print {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    animation: none !important;
   }
+}
+
+/* ---- Integration marquee: two identical copies, each moving by its own width ----
+   Every copy is at least as wide as the viewport, so there is never a gap, and
+   its trailing padding equals the item gap, so the loop point is invisible. */
+.marquee-viewport {
+  display: flex;
+  overflow: hidden;
+  padding-block: 4px;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-copy {
+  display: flex;
+  flex: none;
+  min-width: 100%;
+  justify-content: space-around;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+  animation: marquee 55s linear infinite;
+}
+@keyframes marquee { to { transform: translateX(-100%); } }
+.marquee[data-paused] .marquee-copy { animation-play-state: paused; }
+.marquee-item { transition: border-color 200ms, translate 200ms, color 200ms; }
+@media (hover: hover) {
+  .marquee-viewport:hover .marquee-copy { animation-play-state: paused; }
+  .marquee-item:hover { border-color: var(--accent); color: var(--accent-deep); translate: 0 -2px; }
+}
+/* Keyboard focus: hold the track still and let it scroll to the focused link. */
+.marquee-viewport:has(:focus-visible) { overflow-x: auto; mask-image: none; }
+.marquee-viewport:has(:focus-visible) .marquee-copy { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport { mask-image: none; }
+  .marquee-copy { animation: none; flex: 1; flex-wrap: wrap; justify-content: center; padding-right: 0; }
+  .marquee-copy[aria-hidden], .marquee-toggle { display: none; }
+  .marquee-item { transition: none; }
+}
+
+/* ---- Product panels (src/components/illustrations) ---- */
+.panel-3d { perspective: 1400px; }
+.panel-plate { transform: translate(14px, 14px); }
+@media (min-width: 1024px) and (hover: hover) {
+  .panel-face { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); transform: rotateY(-5deg) rotateX(2deg); }
+  .panel-3d:hover .panel-face { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-face { transition: none; transform: none; }
+}
+
+/* ---- Hero ambient background (HeroAmbient) ----
+   Every loop either alternates or travels exactly one full period, so none of
+   them jumps. No blur filters: softness comes from gradients. */
+.amb {
+  --amb-blue: 37, 99, 235;
+  --amb-sky: 56, 189, 248;
+  --amb-green: 16, 168, 116;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+html.dark .amb { --amb-blue: 59, 130, 246; --amb-green: 61, 213, 152; }
+.amb[data-paused] * { animation-play-state: paused !important; }
+
+.amb-depth {
+  position: absolute;
+  inset: 0;
+  translate: calc(var(--mx, 0) * var(--shift)) calc(var(--my, 0) * var(--shift));
+  transition: translate 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.amb-depth-far { --shift: -8px; }
+.amb-depth-mid { --shift: 10px; }
+
+.amb-light { position: absolute; border-radius: 9999px; animation: amb-breathe 16s ease-in-out infinite alternate; }
+.amb-light-a { width: 70%; height: 90%; right: -12%; top: -20%; background: radial-gradient(closest-side, rgba(var(--amb-blue), 0.2), transparent); }
+.amb-light-b { width: 46%; height: 70%; left: 34%; bottom: -28%; background: radial-gradient(closest-side, rgba(var(--amb-sky), 0.18), transparent); animation-delay: -7s; animation-duration: 20s; }
+.amb-light-c { width: 38%; height: 55%; left: -14%; top: -10%; background: radial-gradient(closest-side, rgba(var(--amb-blue), 0.1), transparent); animation-delay: -12s; }
+@keyframes amb-breathe { to { transform: translate3d(-5%, 4%, 0) scale(1.1); opacity: 0.7; } }
+
+.amb-trails { position: absolute; inset: 0; width: 100%; height: 100%; }
+.amb-trails path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.amb-track { stroke: rgba(var(--amb-blue), 0.13); stroke-width: 1; }
+/* Chrome ignores pathLength dashes with non-scaling strokes, so the moving
+   paths scale with the box. */
+.amb-trails .amb-glow, .amb-trails .amb-beam { vector-effect: none; stroke-dasharray: 150 850; animation: amb-flow 14s linear infinite; }
+.amb-glow { stroke: rgba(var(--amb-sky), 0.16); stroke-width: 7; }
+.amb-beam { stroke: rgba(var(--amb-blue), 0.4); stroke-width: 1.8; }
+.amb-trails .amb-trail-2 path:not(.amb-track) { animation-duration: 18s; animation-delay: -6s; }
+.amb-trails .amb-trail-3 path:not(.amb-track) { animation-duration: 22s; animation-delay: -13s; }
+.amb-trail-2 .amb-beam { stroke: rgba(var(--amb-green), 0.5); }
+@keyframes amb-flow { to { stroke-dashoffset: -1000; } }
+
+/* Phones: one light trail, still glows. */
+@media (max-width: 639px) {
+  .amb-trail-2, .amb-trail-3, .amb-glow, .amb-light-c { display: none; }
+  .amb-light { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb * { animation: none !important; }
+  .amb-depth { translate: none; transition: none; }
+}
+
+/* ---- Shared vertical rhythm for page sections ---- */
+@layer components {
+  .section-y { padding-block: 2.5rem; }
+  @media (min-width: 768px) { .section-y { padding-block: 3.5rem; } }
+  @media (min-width: 1024px) { .section-y { padding-block: 4.5rem; } }
+}
+
+/* ---- Pointer-driven 3D stage (TiltStage sets --rx / --ry) ---- */
+.tilt-stage { perspective: 1200px; }
+.tilt-plane {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms ease-out;
+}
+
+/* ---- QR scan experience (flat on phones, angled from tablet up) ---- */
+@media (min-width: 640px) {
+  .scan-label { transform: rotateY(14deg) rotateX(4deg); }
+  .scan-phone { transform: rotateY(-12deg) rotateX(3deg); }
+}
+.scan-beam {
+  position: absolute; left: 6%; right: 6%; top: 8%; height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 18px 5px color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: scan-sweep 0.8s ease-in-out 2 alternate;
+}
+@keyframes scan-sweep { to { top: 90%; } }
+
+/* ---- Security layer stack: isometric on wider screens, flat list on phones ---- */
+@media (min-width: 768px) {
+  .layer-stack { transform: rotateX(28deg) rotateZ(-7deg); }
+  .layer-plate { transition: translate 300ms ease, box-shadow 300ms ease, background-color 200ms, border-color 200ms; }
+  .layer-plate[aria-pressed="true"] { translate: 18px -3px; box-shadow: var(--shadow-elevated); }
+}
+
+/* ---- Integration hub connectors ---- */
+@media (min-width: 1024px) {
+  .hub-link::after {
+    content: ""; position: absolute; top: 50%; width: 2.5rem; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--border-strong) 0 6px, transparent 6px 10px);
+  }
+  .hub-in .hub-link::after { left: 100%; }
+  .hub-out .hub-link::after { right: 100%; }
+  .hub-link:hover::after, .hub-link:focus-visible::after {
+    background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 10px);
+    animation: hub-flow 0.6s linear infinite;
+  }
+}
+@keyframes hub-flow { to { background-position: 10px 0; } }
+.hub-core { animation: hub-float 6s ease-in-out infinite alternate; }
+@keyframes hub-float { from { translate: 0 -5px; } to { translate: 0 5px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-plane { transform: none; transition: none; }
+  .scan-beam, .hub-core, .hub-link::after { animation: none !important; }
+  .layer-plate { transition: none; }
+}
+
+/* ================= Premium layer ================= */
+/* Fine grid texture that fades toward the edges. */
+.tex-grid { position: relative; isolation: isolate; }
+.tex-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text-muted) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text-muted) 16%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000, transparent);
+}
+
+.eyebrow-pill { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.75rem; font-weight: 700; }
+
+/* Figures that overlap the foot of the hero. */
+.stat-dock { position: relative; z-index: 20; margin-top: -1.75rem; }
+
+/* Quiet gradient backdrop behind a product panel. */
+.art-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--brand-blue) 12%, transparent), transparent 55%),
+    radial-gradient(circle at 10% 95%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    var(--bg-section);
+}
+
+/* Light header for content pages and the closing call to action. */
+.page-hero {
+  background:
+    radial-gradient(60rem 30rem at 88% -10%, color-mix(in srgb, var(--brand-blue) 10%, transparent), transparent 65%),
+    radial-gradient(45rem 28rem at 0% 110%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%),
+    linear-gradient(to bottom, var(--bg-section), var(--bg-main));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Stacked story cards: each one slides over the last while scrolling. */
+@media (min-width: 1024px) and (min-height: 750px) {
+  .story-card { position: sticky; top: calc(5.5rem + var(--i) * 1.1rem); }
+}
+
+.board-bar { transform-origin: bottom; animation: board-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+@keyframes board-bar { from { transform: scaleY(0.2); } }
+
+/* A light that travels along the "How it works" line. */
+.flow-light {
+  position: absolute;
+  top: calc(1.6875rem - 4px);
+  left: 12.5%;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 14px 5px color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: flow-light 6s linear infinite;
+}
+@keyframes flow-light {
+  0% { left: 12.5%; opacity: 0; }
+  8%, 92% { opacity: 1; }
+  100% { left: 87.5%; opacity: 0; }
+}
+
+/* Integration connectors flow all the time on wide screens. */
+@media (min-width: 1024px) {
+  .hub-link::after {
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, transparent) 0 6px, transparent 6px 10px);
+    animation: hub-flow 0.9s linear infinite;
+  }
+  .hub-out .hub-link::after { animation-direction: reverse; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-bar, .flow-light, .hub-link::after { animation: none !important; }
+  .flow-light { display: none; }
+}
+
+/* ---- Editorial display type ---- */
+h1.font-display, h2.font-display, h3.font-display { font-family: var(--font-display); }
+.cta-h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.03; }
+
+/* Hero headline: each word rises out of its own mask. */
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.14em; margin: 0 -0.04em -0.14em; }
+.word-rise { display: inline-block; animation: word-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 80ms + 60ms); }
+@keyframes word-rise { from { transform: translateY(110%); } }
+
+/* Scroll-linked depth. Browsers without view timelines simply show it still. */
+@supports (animation-timeline: view()) {
+  .photo-img { animation: photo-pan linear both; animation-timeline: view(); }
+  @media (min-width: 768px) {
+    .drift-up { animation: drift-up linear both; animation-timeline: view(); }
+    .drift-down { animation: drift-down linear both; animation-timeline: view(); }
+  }
+}
+@keyframes photo-pan { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.14) translateY(4%); } }
+@keyframes drift-up { from { translate: 0 28px; } to { translate: 0 -28px; } }
+@keyframes drift-down { from { translate: 0 -22px; } to { translate: 0 22px; } }
+
+/* Lines joining the example record to its facts. */
+.record-line { fill: none; stroke: color-mix(in srgb, var(--accent) 65%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word-rise, .photo-img, .drift-up, .drift-down { animation: none !important; }
+}
+
+/* ---- Touch and small screens ---- */
+/* A 32px hit area for stand-alone text links, without changing the layout around them. */
+.tap { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
+/* iOS zooms the page when a focused field is under 16px. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
 }

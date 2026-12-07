@@ -47,12 +47,12 @@ export function ContactDesk() {
 
   return (
     <>
-      <section id="topics" className="scroll-mt-24 py-16 lg:py-20">
+      <section id="topics" className="scroll-mt-24 section-y">
         <div className="container-x">
           <SectionHeading eyebrow="Choose a topic" title="How can we help?">
             Pick the closest match and we&apos;ll set it on the form for you.
           </SectionHeading>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 sm:max-lg:[&>li:last-child]:col-span-2">
             {CATEGORIES.map((c, i) => {
               const { Icon, text } = TOPICS[c];
               const selected = c === category;
@@ -96,7 +96,7 @@ export function ContactDesk() {
 
       <section
         id="contact-form"
-        className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-section)]/60 py-16 lg:py-20"
+        className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-section)]/60 section-y"
       >
         <div className="container-x grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-8">

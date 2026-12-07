@@ -54,7 +54,7 @@ function ShellContent({ children }: { children: React.ReactNode }) {
           <div className="container-x h-16 flex items-center justify-between gap-2 sm:gap-4">
             <Link
               href="/"
-              className="flex items-center gap-1.5 min-[375px]:gap-2 shrink-0 min-w-0 rounded-lg group whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-main)]"
+              className="flex min-h-11 items-center gap-1.5 min-[375px]:gap-2 shrink-0 min-w-0 rounded-lg group whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-main)]"
               aria-label="The Magic Tracker Home"
             >
               <Image
@@ -90,10 +90,10 @@ function ShellContent({ children }: { children: React.ReactNode }) {
           <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
             <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/privacy" className="hover:text-[var(--text-primary)]">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-[var(--text-primary)]">Terms of Service</Link>
-              <Link href="/cookies" className="hover:text-[var(--text-primary)]">Cookie Policy</Link>
-              <Link href="/contact" className="hover:text-[var(--text-primary)]">Contact</Link>
+              <Link href="/privacy" className="tap hover:text-[var(--text-primary)]">Privacy Policy</Link>
+              <Link href="/terms" className="tap hover:text-[var(--text-primary)]">Terms of Service</Link>
+              <Link href="/cookies" className="tap hover:text-[var(--text-primary)]">Cookie Policy</Link>
+              <Link href="/contact" className="tap hover:text-[var(--text-primary)]">Contact</Link>
             </div>
           </div>
         </footer>

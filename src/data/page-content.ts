@@ -1,4 +1,7 @@
 import { PageEntry } from "./pages";
+import { PAGE_DETAILS } from "./page-details";
+import { PRIORITY_PAGES } from "./page-details-priority";
+import { PAGE_PREPARE } from "./page-prepare";
 
 export interface RichPageContent {
   eyebrow: string;
@@ -10,6 +13,9 @@ export interface RichPageContent {
   capabilities: { title: string; detail: string }[];
   steps: { step: string; title: string; detail: string }[];
   faqs: { q: string; a: string }[];
+  example?: { title: string; steps: string[] };
+  benefits?: string[];
+  prepare?: [string, string][];
 }
 
 const CATEGORY_CONTEXT: Record<
@@ -239,24 +245,27 @@ const SLUG_OVERRIDES: Record<string, Partial<RichPageContent>> = {
 export function getRichPageContent(page: PageEntry): RichPageContent {
   const ctx = CATEGORY_CONTEXT[page.category] ?? FALLBACK_CONTEXT;
   const audienceLower = page.audience.toLowerCase();
-  const override = SLUG_OVERRIDES[page.slug];
+  const override = { ...SLUG_OVERRIDES[page.slug], ...PAGE_DETAILS[page.slug], ...PRIORITY_PAGES[page.slug], prepare: PAGE_PREPARE[page.slug] };
 
   return {
-    eyebrow: override?.eyebrow ?? ctx.eyebrow,
+    eyebrow: override.eyebrow ?? ctx.eyebrow,
     lead:
-      override?.lead ??
+      override.lead ??
       `${page.purpose}. Built for ${audienceLower} using The Magic Tracker's unified asset tracking, maintenance, and reporting platform.`,
-    problemTitle: override?.problemTitle ?? ctx.problemTitle,
+    problemTitle: override.problemTitle ?? ctx.problemTitle,
     problemBody:
-      override?.problemBody ??
+      override.problemBody ??
       `When ${audienceLower} rely on disconnected spreadsheets or heavy legacy tools, ${page.title.toLowerCase()} becomes error-prone: ownership goes stale, service dates slip, and audit trails disappear across emails.`,
-    solutionTitle: override?.solutionTitle ?? ctx.solutionTitle,
+    solutionTitle: override.solutionTitle ?? ctx.solutionTitle,
     solutionBody:
-      override?.solutionBody ??
+      override.solutionBody ??
       `The Magic Tracker brings ${page.title.toLowerCase()} into a single organization-isolated workspace. Every update is tied to a verified user role, backed by QR label scanning, and ready for CSV, Excel, or PDF export.`,
-    capabilities: override?.capabilities ?? ctx.defaultCaps,
-    steps: override?.steps ?? ctx.defaultSteps,
-    faqs: [
+    capabilities: override.capabilities ?? ctx.defaultCaps,
+    steps: override.steps ?? ctx.defaultSteps,
+    example: override.example,
+    benefits: override.benefits,
+    prepare: override.prepare,
+    faqs: override.faqs ?? [
       {
         q: `Who is ${page.title} designed for?`,
         a: `${page.title} is built for ${page.audience} who need clear visibility, role-based access, and audit-ready records without complex setup.`,

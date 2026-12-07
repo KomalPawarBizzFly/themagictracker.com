@@ -123,38 +123,6 @@ export function HeroScene({ children }: { children: React.ReactNode }) {
       <div aria-hidden="true" className="hero-floor" />
 
       <div ref={stageRef} className="tilt-stage relative">
-        {/* 3D asset tag: turns once on entry, then sits on the window's top edge. */}
-        <div aria-hidden="true" className="preserve-3d relative z-10 hidden h-11 items-end justify-end pr-10 md:flex">
-          <div className="relative [transform:translateZ(24px)]">
-            {/* Mount: a tab on the window's edge that the tag stands on. */}
-            <span className="hero-tag-mount" />
-            <span className="absolute -bottom-1 left-1/2 h-2 w-10 -translate-x-1/2 rounded-[100%] bg-black/30 blur-[3px] dark:bg-black/70" />
-            <div className="scene-3d size-9">
-              <div className="tag-settle preserve-3d relative size-9">
-                {["rotateY(0deg)", "rotateY(90deg)", "rotateY(180deg)", "rotateY(270deg)", "rotateX(90deg)", "rotateX(-90deg)"].map(
-                  (r, i) => (
-                    <span
-                      key={r}
-                      className={`absolute inset-0 grid place-items-center rounded-md border border-white/20 [backface-visibility:hidden] ${
-                        i % 2 === 0
-                          ? "bg-[linear-gradient(135deg,#0a1d3c,#1d4ed8)]"
-                          : "bg-[linear-gradient(135deg,#078059,#10a874)]"
-                      }`}
-                      style={{ transform: `${r} translateZ(18px)` }}
-                    >
-                      {i % 2 === 0 ? (
-                        <QRCodeSVG value={SITE_CONFIG.domain} size={22} level="L" bgColor="transparent" fgColor="#ffffff" />
-                      ) : (
-                        <span className="font-mono text-[8px] font-bold tracking-wider text-white">TAG</span>
-                      )}
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* The real product preview */}
         <div className="preserve-3d relative">
           <span aria-hidden="true" className="hero-back-plate" />

@@ -53,10 +53,10 @@ export default function SitemapDirectoryPage() {
                       className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent)] transition-colors flex items-start justify-between gap-2 group"
                     >
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)] truncate">
+                        <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)] break-words">
                           {p.title}
                         </div>
-                        <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                        <div className="text-[11px] font-mono text-[var(--text-muted)] break-all mt-0.5">
                           {p.slug}
                         </div>
                       </div>

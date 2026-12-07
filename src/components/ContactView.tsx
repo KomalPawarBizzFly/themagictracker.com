@@ -78,7 +78,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       />
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-section)]/60 pb-16 pt-8 lg:pb-24 lg:pt-12">
+      <section className="relative isolate overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-section)]/60 pb-10 pt-6 lg:pb-16 lg:pt-10">
         <div className="aurora" aria-hidden="true" />
         <div className="relative z-10 container-x">
           <Breadcrumbs items={breadcrumbs} />
@@ -168,7 +168,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       <ContactDesk />
 
       {/* What happens when you submit */}
-      <section className="py-16 lg:py-20">
+      <section className="section-y">
         <div className="container-x">
           <SectionHeading eyebrow="The process" title="What happens when you submit">
             Four short steps, with you in control of the last one.
@@ -195,7 +195,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-section)]/60 py-16 lg:py-20">
+      <section id="faq" className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-section)]/60 section-y">
         <div className="container-x">
           <SectionHeading eyebrow="FAQ" title="Common questions" />
           <div className="mx-auto mt-10 max-w-3xl space-y-3">
@@ -212,7 +212,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
                 <div className="animate-swap px-5 pb-5 text-sm leading-relaxed text-[var(--text-secondary)]">
                   <p>{f.a}</p>
                   {f.link && (
-                    <Link href={f.link.href} className={`mt-2 inline-flex items-center gap-1 rounded font-semibold text-[var(--accent-deep)] link-underline ${focusRing}`}>
+                    <Link href={f.link.href} className={`mt-1 inline-flex items-center gap-1 rounded py-1 font-semibold text-[var(--accent-deep)] link-underline ${focusRing}`}>
                       {f.link.label}
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
@@ -225,7 +225,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       </section>
 
       {/* Self-help and policies */}
-      <section className="py-16 lg:py-20">
+      <section className="section-y">
         <div className="container-x">
           <SectionHeading eyebrow="Self-help" title="Find an answer yourself" />
           <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -264,13 +264,11 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       </section>
 
       {/* Closing call to action */}
-      <section className="pb-16 lg:pb-24">
+      <section className="pb-10 lg:pb-16">
         <div className="container-x">
-          <div className="relative isolate overflow-hidden rounded-3xl bg-[#0a1d3c] px-6 py-12 text-center sm:px-12 lg:py-16">
-            <div aria-hidden="true" className="absolute -left-20 -top-24 -z-10 size-72 rounded-full bg-[#1d4ed8]/50 blur-3xl" />
-            <div aria-hidden="true" className="absolute -bottom-24 -right-16 -z-10 size-72 rounded-full bg-[#10a874]/50 blur-3xl" />
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Rather try it first?</h2>
-            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-300">
+          <div className="relative isolate overflow-hidden page-hero rounded-3xl border border-[var(--border-subtle)] px-6 py-12 text-center sm:px-12 lg:py-16">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">Rather try it first?</h2>
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
               Start on the free Beginner plan, import your spreadsheet and print your first QR labels.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
@@ -280,7 +278,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
               </Link>
               <Link
                 href="/pricing"
-                className={`inline-flex items-center justify-center rounded-xl border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 motion-reduce:transition-none ${focusRing}`}
+                className={`inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)] motion-reduce:transition-none ${focusRing}`}
               >
                 View pricing
               </Link>

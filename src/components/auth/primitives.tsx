@@ -13,7 +13,7 @@ export const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-main)]";
 
 /** Text link in the accent colour. */
-export const accentLink = `rounded font-semibold text-[var(--accent-deep)] underline-offset-2 link-underline ${focusRing}`;
+export const accentLink = `tap rounded font-semibold text-[var(--accent-deep)] underline-offset-2 link-underline ${focusRing}`;
 
 /** The site logo, with the same asset, size and wordmark as the main header. */
 export function BrandLogo({ className = "" }: { className?: string }) {
@@ -21,7 +21,7 @@ export function BrandLogo({ className = "" }: { className?: string }) {
     <Link
       href="/"
       aria-label={`${SITE_CONFIG.name} Home`}
-      className={`group flex w-fit items-center gap-1.5 min-[375px]:gap-2 shrink-0 whitespace-nowrap rounded-lg ${focusRing} ${className}`}
+      className={`group flex min-h-11 w-fit items-center gap-1.5 min-[375px]:gap-2 shrink-0 whitespace-nowrap rounded-lg ${focusRing} ${className}`}
     >
       <Image
         src="/logo.svg"
@@ -191,7 +191,7 @@ export function AuthInput({
             aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
             aria-pressed={visible}
             aria-controls={inputId}
-            className={`absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)] motion-reduce:transition-none ${focusRing}`}
+            className={`absolute right-1.5 top-1/2 grid size-8 pointer-coarse:size-10 -translate-y-1/2 place-items-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)] motion-reduce:transition-none ${focusRing}`}
           >
             {visible ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
           </button>

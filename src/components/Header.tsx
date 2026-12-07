@@ -162,7 +162,7 @@ export function Header() {
           {/* Brand */}
           <Link
             href="/"
-            className={`flex items-center gap-1.5 min-[375px]:gap-2 shrink-0 min-w-0 rounded-lg group whitespace-nowrap ${focusRing}`}
+            className={`flex min-h-11 items-center gap-1.5 min-[375px]:gap-2 shrink-0 min-w-0 rounded-lg group whitespace-nowrap ${focusRing}`}
             aria-label="The Magic Tracker Home"
           >
             <Image

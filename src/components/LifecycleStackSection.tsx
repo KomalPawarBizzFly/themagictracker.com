@@ -15,7 +15,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { usePrefersReducedMotion } from "./MotionPrimitives";
+import { Reveal, usePrefersReducedMotion } from "./MotionPrimitives";
 
 interface Module {
   icon: React.ComponentType<{ className?: string }>;
@@ -284,9 +284,9 @@ export function LifecycleStackSection() {
   };
 
   return (
-    <section id="features" className="py-16">
+    <section id="features" className="section-y">
       <div className="container-x">
-        <div className="mx-auto mb-10 max-w-[900px] space-y-3 text-center lg:mb-12">
+        <Reveal variant="group" className="mx-auto mb-8 max-w-[900px] space-y-3 text-center">
           <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
             Everything an asset goes through
           </h2>
@@ -294,7 +294,7 @@ export function LifecycleStackSection() {
             One place for the whole lifecycle — so nothing lives in a spreadsheet, an inbox or
             someone&apos;s memory.
           </p>
-        </div>
+        </Reveal>
 
         {mode === "tabs" && (
           <div role="tablist" aria-label="Lifecycle stages" className="mb-5 grid grid-cols-3 gap-2 md:grid-cols-6">
@@ -407,10 +407,10 @@ export function LifecycleStackSection() {
                   <div
                     key={stage.id}
                     data-preview={stage.id}
-                    className={`col-start-1 row-start-1 flex flex-col gap-3 self-start rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-[var(--shadow-elevated)] xl:p-5 [@media(max-height:720px)]:gap-2 [@media(max-height:720px)]:p-3 transition-[opacity,translate,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    className={`col-start-1 row-start-1 flex flex-col gap-3 self-start rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-[var(--shadow-elevated)] xl:p-5 [@media(max-height:720px)]:gap-2 [@media(max-height:720px)]:p-3 transition-[opacity,translate,visibility,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                       active === i
-                        ? "visible translate-y-0 opacity-100"
-                        : "invisible translate-y-3 opacity-0 motion-reduce:translate-y-0"
+                        ? "visible translate-y-0 opacity-100 [transform:perspective(1200px)_rotateX(0deg)]"
+                        : "invisible translate-y-3 opacity-0 [transform:perspective(1200px)_rotateX(10deg)] motion-reduce:translate-y-0 motion-reduce:[transform:none]"
                     }`}
                   >
                     {stage.modules.map((module) => (

@@ -71,20 +71,29 @@ function usePendingEntrance(): [React.RefObject<HTMLDivElement | null>, boolean]
 }
 
 /**
- * Fade + 16px rise the first time the element scrolls into view (styles in
+ * Entrance animation the first time the element scrolls into view (styles in
  * globals.css). Toggles a data attribute directly, so it never re-renders.
- * For grouped content, step `delayMs` by 60.
+ *   up      – the element fades and rises (default; step `delayMs` by 60 in grids)
+ *   group   – direct children follow each other: label, heading, text, actions
+ *   stagger – direct children appear one by one (lists and grids)
+ *   media   – clip and slight scale, for mockups and diagrams
+ * Put `motion-subtle` on an ancestor to tone these down.
  */
 export function Reveal({
   children,
   delayMs = 0,
   className,
+  variant = "up",
+  as = "div",
 }: {
   children: React.ReactNode;
   delayMs?: number;
   className?: string;
+  variant?: "up" | "group" | "stagger" | "media";
+  as?: "div" | "ul" | "ol";
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const Tag = as as "div";
 
   useEffect(() => {
     const el = ref.current;
@@ -97,13 +106,14 @@ export function Reveal({
   }, []);
 
   return (
-    <div
+    <Tag
       ref={ref}
+      data-variant={variant}
       className={className}
       style={delayMs ? ({ "--reveal-delay": `${delayMs}ms` } as React.CSSProperties) : undefined}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
 

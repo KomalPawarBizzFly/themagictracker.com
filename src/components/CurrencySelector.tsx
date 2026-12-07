@@ -125,7 +125,7 @@ export function CurrencySelector({ align = "right", size = "compact", className 
           role="dialog"
           aria-label="Choose country and display currency"
           onKeyDown={onPopoverKeyDown}
-          className={`animate-pop absolute top-full z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] shadow-[var(--shadow-elevated)] ${
+          className={`animate-pop absolute top-full z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] shadow-[var(--shadow-elevated)] max-sm:fixed max-sm:inset-x-3 max-sm:bottom-3 max-sm:top-auto max-sm:w-auto ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
@@ -157,7 +157,7 @@ export function CurrencySelector({ align = "right", size = "compact", className 
             </label>
           </div>
 
-          <ul ref={listRef} className="max-h-72 overflow-y-auto overscroll-contain p-1.5" aria-label="Countries">
+          <ul ref={listRef} className="max-h-[min(18rem,45dvh)] overflow-y-auto overscroll-contain p-1.5" aria-label="Countries">
             {results.length === 0 && (
               <li className="px-3 py-6 text-center text-sm text-[var(--text-muted)]">No matches</li>
             )}

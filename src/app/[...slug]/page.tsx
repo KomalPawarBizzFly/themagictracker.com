@@ -5,13 +5,12 @@ import { notFound } from "next/navigation";
 import {
   ArrowRight,
   Check,
-  X,
   ShieldCheck,
   Layers,
 } from "lucide-react";
 import { ALL_PAGES, PAGE_BY_SLUG } from "@/data/pages";
 import { getRichPageContent } from "@/data/page-content";
-import { COMPARISON_ROWS, HOMEPAGE_FAQS, SITE_CONFIG } from "@/data/site";
+import { HOMEPAGE_FAQS, SITE_CONFIG } from "@/data/site";
 import { breadcrumbsFor, categoryLabel } from "@/data/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaSection } from "@/components/CtaSection";
@@ -20,10 +19,14 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactView } from "@/components/ContactView";
 import { AndroidReleaseCard } from "@/components/AndroidReleaseCard";
 import { AuthExperience } from "@/components/AuthExperience";
+import { Photo, PHOTO_FOR } from "@/components/Photo";
 import { LoginView, RegisterView } from "@/components/auth/AuthViews";
 import { SignupPlanSelector } from "@/components/SignupPlanSelector";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/MotionPrimitives";
+import { ComparisonTable } from "@/components/ComparisonTable";
+import { OnThisPage } from "@/components/OnThisPage";
+import { Illustration, illustrationFor } from "@/components/illustrations";
 
 export const dynamicParams = false;
 
@@ -83,6 +86,15 @@ export default async function DynamicMagicTrackerPage({
   const isHub = page.slug === page.parent;
 
   const breadcrumbItems = breadcrumbsFor(page);
+  const art = illustrationFor(fullSlug);
+  const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "capabilities", label: "Capabilities" },
+    ...(rich.example ? [{ id: "example", label: "Example" }] : [{ id: "process", label: "How it works" }]),
+    ...(rich.prepare ? [{ id: "prepare", label: "What to prepare" }] : []),
+    { id: "questions", label: "Questions" },
+    ...(relatedPages.length ? [{ id: "related", label: "Related" }] : []),
+  ];
   // The glossary is not a category hub, so it lists its own term pages.
   const glossaryTerms =
     fullSlug === "/glossary" ? ALL_PAGES.filter((p) => p.slug.startsWith("/glossary/")) : [];
@@ -172,22 +184,25 @@ export default async function DynamicMagicTrackerPage({
     );
   }
 
+  const subtle = ["/privacy", "/terms", "/cookies", "/pricing", "/compare"].includes(fullSlug);
+
   return (
-    <>
+    <div className={subtle ? "motion-subtle" : undefined}>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
       {/* Header / Hero Band */}
-      <section className="relative isolate overflow-hidden pt-10 pb-14 lg:pt-14 lg:pb-16 bg-gradient-to-b from-[var(--bg-section)]/80 to-white dark:from-[var(--bg-main)] dark:to-[var(--bg-main)] border-b border-[var(--border-subtle)]">
+      <section className="page-hero tex-grid isolate overflow-hidden pt-6 pb-10 lg:pt-10 lg:pb-16">
         <div className="aurora" aria-hidden="true" />
         <div className="relative z-10 container-x">
           <Breadcrumbs items={breadcrumbItems} />
 
+          <div className={art ? "grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12" : ""}>
           <div className="max-w-3xl space-y-4">
             <span className="eyebrow-pill stagger-rise" style={{ "--i": 0 } as React.CSSProperties}>
               <span className="eyebrow-dot" />
               {rich.eyebrow} · {categoryLabel(page.category)}
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] leading-[1.12] stagger-rise" style={{ "--i": 1 } as React.CSSProperties}>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-balance break-words hyphens-auto text-[var(--text-primary)] leading-[1.06] stagger-rise" style={{ "--i": 1 } as React.CSSProperties}>
               {page.h1}
             </h1>
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed stagger-rise" style={{ "--i": 2 } as React.CSSProperties}>
@@ -209,12 +224,23 @@ export default async function DynamicMagicTrackerPage({
               </Link>
             </div>
           </div>
+          {art && (
+            <div className="relative mx-auto w-full max-w-md pb-6 md:max-w-none">
+              <Photo name={PHOTO_FOR[art]} priority sizes="(min-width: 768px) 42vw, 100vw" className="aspect-[4/3] w-full" />
+              <div className="drift-up relative z-10 mx-auto -mt-14 w-[86%] max-w-[18rem] md:absolute md:-left-6 md:bottom-0 md:mt-0">
+                <Illustration name={art} compact />
+              </div>
+            </div>
+          )}
+          </div>
         </div>
       </section>
 
+      {sections.length > 2 && <OnThisPage items={sections} />}
+
       {/* Specialized Interactive Sections for Key Routes */}
       {fullSlug === "/pricing" && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
             <PricingSection />
           </div>
@@ -225,7 +251,7 @@ export default async function DynamicMagicTrackerPage({
         fullSlug === "/login/another-way" ||
         fullSlug === "/forgot-password" ||
         fullSlug === "/signup/create") && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
             <AuthExperience
               mode={
@@ -243,63 +269,15 @@ export default async function DynamicMagicTrackerPage({
       )}
 
       {fullSlug === "/compare" && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
-            <div className="bg-white border border-[var(--border-subtle)] rounded-2xl overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[640px]">
-                <thead>
-                  <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)]">
-                    <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                      Capability
-                    </th>
-                    <th className="py-4 px-5 text-sm font-extrabold text-[var(--accent-deep)] text-center bg-[var(--accent-soft)]/50">
-                      The Magic Tracker
-                    </th>
-                    <th className="py-4 px-5 text-sm font-bold text-[var(--text-secondary)] text-center">
-                      Spreadsheets
-                    </th>
-                    <th className="py-4 px-5 text-sm font-bold text-[var(--text-secondary)] text-center">
-                      Typical CMMS
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-subtle)]">
-                  {COMPARISON_ROWS.map((row) => (
-                    <tr key={row.capability}>
-                      <td className="py-4 px-6">
-                        <div className="text-sm font-semibold text-[var(--text-primary)]">
-                          {row.capability}
-                        </div>
-                        <div className="text-xs text-[var(--text-muted)] mt-0.5">{row.detail}</div>
-                      </td>
-                      <td className="py-4 px-5 text-center bg-[var(--accent-soft)]/20">
-                        <Check className="w-4 h-4 text-[var(--accent-deep)] mx-auto" />
-                      </td>
-                      <td className="py-4 px-5 text-center">
-                        {row.sheets ? (
-                          <Check className="w-4 h-4 text-[var(--text-muted)] mx-auto" />
-                        ) : (
-                          <X className="w-4 h-4 text-[var(--text-muted)]/40 mx-auto" />
-                        )}
-                      </td>
-                      <td className="py-4 px-5 text-center">
-                        {row.cmms ? (
-                          <Check className="w-4 h-4 text-[var(--text-muted)] mx-auto" />
-                        ) : (
-                          <X className="w-4 h-4 text-[var(--text-muted)]/40 mx-auto" />
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ComparisonTable />
           </div>
         </section>
       )}
 
       {fullSlug === "/get-the-app" && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x grid grid-cols-1 md:grid-cols-2 gap-6">
             <AndroidReleaseCard />
             <div className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] space-y-3">
@@ -318,7 +296,7 @@ export default async function DynamicMagicTrackerPage({
 
       {/* Hub Index Grid (when visiting a Category Hub) */}
       {isHub && categoryPages.length > 0 && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
             <div className="flex items-center justify-between gap-4 mb-8">
               <div>
@@ -362,12 +340,14 @@ export default async function DynamicMagicTrackerPage({
       )}
 
       {glossaryTerms.length > 0 && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)] mb-8">
-              Browse glossary terms
-            </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Reveal variant="group" className="mb-8">
+              <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                Browse glossary terms
+              </h2>
+            </Reveal>
+            <Reveal as="ul" variant="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {glossaryTerms.map((term) => (
                 <li key={term.slug}>
                   <Link href={term.slug} className="card-enterprise h-full p-5 flex flex-col justify-between group">
@@ -383,13 +363,13 @@ export default async function DynamicMagicTrackerPage({
                   </Link>
                 </li>
               ))}
-            </ul>
+            </Reveal>
           </div>
         </section>
       )}
 
       {/* Problem & Solution */}
-      <section className="py-14 lg:py-16">
+      <section id="overview" className="section-y scroll-mt-28">
         <div className="container-x grid grid-cols-1 md:grid-cols-2 gap-6">
           <Reveal className="h-full">
           <div className="h-full p-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)]/70 space-y-3">
@@ -417,11 +397,13 @@ export default async function DynamicMagicTrackerPage({
       </section>
 
       {/* Verified Capabilities */}
-      <section className="sec-band py-14 lg:py-16">
+      <section id="capabilities" className="sec-band section-y scroll-mt-28">
         <div className="container-x">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-8">
-            Verified capabilities included
-          </h2>
+          <Reveal variant="group" className="mb-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+              Verified capabilities included
+            </h2>
+          </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {rich.capabilities.map((cap, idx) => (
               <Reveal key={cap.title} delayMs={(idx % 4) * 80} className="h-full">
@@ -444,45 +426,126 @@ export default async function DynamicMagicTrackerPage({
         </div>
       </section>
 
-      {/* How It Works Steps */}
-      <section className="py-14 lg:py-16">
-        <div className="container-x">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-8">
-            How it works in practice
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {rich.steps.map((st, idx) => (
-              <Reveal key={st.step} delayMs={idx * 120} className="h-full">
-              <div className="h-full p-6 rounded-2xl border border-[var(--border-subtle)] bg-white space-y-2.5">
-                <span className="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#0a1d3c] text-[#3dd598]">
-                  Step {st.step}
-                </span>
-                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">{st.title}</h3>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{st.detail}</p>
-              </div>
+      {/* Worked example and benefits, on pages that have them */}
+      {rich.example && (
+        <section id="example" className="section-y scroll-mt-28">
+          <div className="container-x grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <Reveal variant="group">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                Illustrative example
+              </p>
+              <h2 className="font-display mt-1 mb-5 text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
+                {rich.example.title}
+              </h2>
               </Reveal>
-            ))}
+              <Reveal as="ol" variant="stagger" className="space-y-3">
+                {rich.example.steps.map((line, idx) => (
+                  <li key={line} className="flex gap-3.5">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] font-mono text-sm font-bold text-[var(--accent-deep)]">
+                      {idx + 1}
+                    </span>
+                    <p className="pt-1 text-[15px] leading-relaxed text-[var(--text-secondary)]">{line}</p>
+                  </li>
+                ))}
+              </Reveal>
+            </div>
+            {rich.benefits && (
+              <div className="self-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-6 lg:col-span-5">
+                <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
+                  What this changes day to day
+                </h2>
+                <Reveal as="ul" variant="stagger" className="mt-4 space-y-3">
+                  {rich.benefits.map((benefit) => (
+                    <li key={benefit} className="flex gap-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                      <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-[var(--accent-deep)]" />
+                      {benefit}
+                    </li>
+                  ))}
+                </Reveal>
+              </div>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {rich.prepare && (
+        <section id="prepare" className="section-y motion-subtle scroll-mt-28">
+          <div className="container-x max-w-4xl">
+            <Reveal variant="group" className="mb-6">
+              <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
+                What to prepare
+              </h2>
+            </Reveal>
+            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-[var(--bg-section)] text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  <tr>
+                    <th scope="col" className="w-2/5 px-4 py-3 font-bold sm:px-6">Have ready</th>
+                    <th scope="col" className="px-4 py-3 font-bold sm:px-6">Why it matters</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)]">
+                  {rich.prepare.map(([item, why]) => (
+                    <tr key={item}>
+                      <th scope="row" className="px-4 py-3.5 align-top font-semibold text-[var(--text-primary)] sm:px-6">{item}</th>
+                      <td className="px-4 py-3.5 leading-relaxed text-[var(--text-secondary)] sm:px-6">{why}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* How It Works Steps: generic, so skipped where the page has its own example */}
+      {!rich.example && (
+        <section id="process" className="section-y scroll-mt-28">
+          <div className="container-x">
+            <Reveal variant="group" className="mb-8">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+                How it works in practice
+              </h2>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {rich.steps.map((st, idx) => (
+                <Reveal key={st.step} delayMs={idx * 120} className="h-full">
+                <div className="h-full p-6 rounded-2xl border border-[var(--border-subtle)] bg-white space-y-2.5">
+                  <span className="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent-deep)]">
+                    Step {st.step}
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">{st.title}</h3>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{st.detail}</p>
+                </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FAQ Section */}
-      <section className="sec-band py-14 lg:py-16">
+      <section id="questions" className="sec-band section-y motion-subtle scroll-mt-28">
         <div className="container-x max-w-3xl">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-6 text-center">
-            {fullSlug === "/faq" ? "All Frequently Asked Questions" : "Common Questions"}
-          </h2>
+          <Reveal variant="group" className="mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] text-center">
+              {fullSlug === "/faq" ? "All Frequently Asked Questions" : "Common Questions"}
+            </h2>
+          </Reveal>
           <FaqAccordion items={fullSlug === "/faq" ? HOMEPAGE_FAQS : rich.faqs} />
         </div>
       </section>
 
       {/* Related Pages */}
       {relatedPages.length > 0 && (
-        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+        <section id="related" className="section-y scroll-mt-28">
           <div className="container-x">
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)] mb-6">
-              Related pages
-            </h2>
+            <Reveal variant="group" className="mb-6">
+              <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                Related pages
+              </h2>
+            </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {relatedPages.map((rel, idx) => (
                 <Reveal key={rel.slug} delayMs={idx * 70} className="h-full">
@@ -510,6 +573,6 @@ export default async function DynamicMagicTrackerPage({
       )}
 
       <CtaSection />
-    </>
+    </div>
   );
 }

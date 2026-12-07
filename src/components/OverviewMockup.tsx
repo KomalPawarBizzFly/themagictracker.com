@@ -97,7 +97,7 @@ export function OverviewMockup() {
           <span className="hidden min-[360px]:block w-2.5 h-2.5 rounded-full bg-[var(--border-subtle)]" />
           <span className="hidden min-[360px]:block w-2.5 h-2.5 rounded-full bg-[var(--border-subtle)]" />
           <span className="ml-1 sm:ml-2 whitespace-nowrap text-xs min-[375px]:text-[13px] font-semibold text-[var(--text-primary)]">Workspace Preview</span>
-          <span className="whitespace-nowrap rounded-full border border-dashed border-[var(--border-strong)] px-1.5 min-[375px]:px-2 py-0.5 text-[10px] min-[375px]:text-[11px] font-semibold text-[var(--text-muted)]">
+          <span className="whitespace-nowrap rounded-full border border-dashed border-[var(--border-strong)] px-1.5 min-[375px]:px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]">
             Demo data
           </span>
         </div>
@@ -120,7 +120,7 @@ export function OverviewMockup() {
               tabIndex={tab === t.id ? 0 : -1}
               onClick={() => pick(t.id)}
               onKeyDown={onTabKeyDown}
-              className={`px-1.5 min-[375px]:px-2 sm:px-2.5 py-1 rounded-md text-[11px] min-[375px]:text-xs font-medium transition-colors duration-200 motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              className={`px-1.5 min-[375px]:px-2 sm:px-2.5 py-1 pointer-coarse:min-h-9 rounded-md text-[11px] min-[375px]:text-xs font-medium transition-colors duration-200 motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                 tab === t.id
                   ? "bg-[var(--acc-fill)] text-[var(--acc-fill-fg)]"
                   : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"

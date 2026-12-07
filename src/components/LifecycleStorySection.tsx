@@ -248,7 +248,7 @@ export function LifecycleStorySection() {
   };
 
   return (
-    <section className="surface-tint py-12 lg:py-16">
+    <section className="surface-tint section-y">
       <div className="container-x">
         {mode === "tabs" && (
           <div role="tablist" aria-label="Lifecycle steps" className="mx-auto mb-5 grid max-w-2xl grid-cols-3 gap-2">

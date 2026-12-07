@@ -143,7 +143,7 @@ export function LoginForm({ onLogin = verifyLogin }: { onLogin?: (c: LoginCreden
             error={touched.password ? errors.password : undefined}
           />
           <div className="mt-2 flex items-center justify-between gap-3 text-xs">
-            <Link href="/forgot-password" className={`rounded font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] ${focusRing}`}>
+            <Link href="/forgot-password" className={`tap rounded font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] ${focusRing}`}>
               Forgot password?
             </Link>
             <Link href="/login/another-way" className={accentLink}>

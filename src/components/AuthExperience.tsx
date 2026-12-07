@@ -378,7 +378,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#10a874] text-white font-semibold hover:bg-[#078059]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--acc-fill)] text-[var(--acc-fill-fg)] font-semibold hover:bg-[var(--acc-fill-hover)]"
             >
               Open workspace <ExternalLink className="w-3.5 h-3.5" />
             </a>
@@ -638,7 +638,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? "Hide passwords" : "Show passwords"}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -744,7 +744,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -755,7 +755,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[var(--acc-fill)] hover:bg-[#2bc689] text-[var(--acc-fill-fg)] disabled:opacity-60 text-base font-semibold transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[var(--acc-fill)] hover:bg-[var(--acc-fill-hover)] text-[var(--acc-fill-fg)] disabled:opacity-60 text-base font-semibold transition-colors"
           >
             {submitting ? (
               <>
@@ -829,7 +829,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                   .
                 </p>
               ) : null}
-              <Link href="/login" className="font-semibold text-[var(--accent-deep)] link-underline inline-flex items-center gap-1">
+              <Link href="/login" className="tap font-semibold text-[var(--accent-deep)] link-underline inline-flex items-center gap-1">
                 <KeyRound className="w-3.5 h-3.5" /> Already have an account? Sign in
               </Link>
             </div>

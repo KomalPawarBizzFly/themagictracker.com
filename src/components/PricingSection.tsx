@@ -96,7 +96,7 @@ export function PricingSection() {
       </div>
 
       {/* Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-6 lg:max-w-none lg:grid-cols-3">
         {PRICING_PLANS.map((plan, idx) => (
           <Reveal key={plan.id} delayMs={idx * 60} className="h-full">
           <div

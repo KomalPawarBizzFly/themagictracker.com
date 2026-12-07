@@ -269,7 +269,10 @@ export function Footer() {
           <div className="space-y-6 lg:border-r lg:border-[var(--border-subtle)] lg:pr-8">
             <div className="space-y-3">
               <Link href="/" className={`${focusRing} inline-flex items-center gap-2 rounded-lg`}>
-                <Image src="/logo.svg" alt="The Magic Tracker logo" width={38} height={28} className="h-8 w-auto" />
+                {/* White plate keeps the navy half of the mark visible on the dark footer. */}
+                <span className="rounded-lg bg-[#ffffff] px-1.5 py-1">
+                  <Image src="/logo.svg" alt="The Magic Tracker logo" width={38} height={28} className="h-7 w-auto" />
+                </span>
                 <span className="font-display text-xl font-extrabold tracking-tight text-[var(--brand-ink)]">
                   {SITE_CONFIG.name}
                 </span>
