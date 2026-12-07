@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ALL_PAGES, CATEGORY_LIST } from "@/data/pages";
+import { categoryLabel } from "@/data/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ export default function SitemapDirectoryPage() {
             return (
               <div key={cat} className="border-t border-[var(--border-subtle)] pt-8">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">{cat}</h2>
+                  <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">{categoryLabel(cat)}</h2>
                   <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-muted)] text-xs font-semibold text-[var(--text-secondary)]">
                     {items.length} pages
                   </span>

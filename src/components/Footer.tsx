@@ -54,7 +54,7 @@ const GUIDES: FooterGroup = {
     link("Running a Field Audit", "/guides/running-field-audit"),
     link("Scheduled Reports", "/guides/scheduled-reports"),
   ],
-  hub: link("All 30 Pages", "/guides"),
+  hub: link("All 30 guide pages", "/guides"),
 };
 
 /* Middle zone: four columns, two groups each. */
@@ -71,7 +71,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("Depreciation", "/platform/depreciation"),
         link("Procurement", "/platform/procurement"),
       ],
-      hub: link("All 25 Pages", "/platform"),
+      hub: link("All 25 platform pages", "/platform"),
     },
     {
       title: "Workflows",
@@ -85,7 +85,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("Depreciation Closing", "/workflows/depreciation-closing"),
         link("Procurement to Asset", "/workflows/procurement-to-asset"),
       ],
-      hub: link("All 30 Pages", "/workflows"),
+      hub: link("All 30 workflow pages", "/workflows"),
     },
   ],
   [
@@ -100,7 +100,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("Locations Hierarchy", "/features/locations-hierarchy"),
         link("Dead Asset Write-Offs", "/features/dead-asset-write-offs"),
       ],
-      hub: link("All 40 Pages", "/features"),
+      hub: link("All 40 feature pages", "/features"),
     },
     {
       title: "Analytics",
@@ -114,7 +114,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("Consumable Stock", "/analytics/consumable-stock-levels"),
         link("QR Scan Logging", "/analytics/qr-scan-logging"),
       ],
-      hub: link("All 30 Pages", "/analytics"),
+      hub: link("All 30 analytics pages", "/analytics"),
     },
   ],
   [
@@ -127,7 +127,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("Departmental Consumables", "/solutions/departmental-consumables"),
         link("Field Team Audits", "/solutions/field-team-audits"),
       ],
-      hub: link("All 30 Pages", "/solutions"),
+      hub: link("All 30 solution pages", "/solutions"),
     },
     {
       title: "Industries",
@@ -150,7 +150,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("Physical Audit Playbook", "/resources/physical-audit-playbook"),
         link("QR Labeling Best Practices", "/resources/qr-labeling-best-practices"),
       ],
-      hub: link("All 20 Pages", "/resources"),
+      hub: link("All 20 resource pages", "/resources"),
     },
     {
       title: "Integrations",
@@ -162,7 +162,7 @@ const DIRECTORY: readonly (readonly FooterGroup[])[] = [
         link("REST API", "/integrations/rest-api"),
         link("QR Browser Scanner", "/integrations/qr-browser-scanner"),
       ],
-      hub: link("All 25 Pages", "/integrations"),
+      hub: link("All 25 integration pages", "/integrations"),
     },
     GUIDES,
   ],

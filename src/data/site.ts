@@ -154,7 +154,7 @@ export const NAV_ITEMS: NavItem[] = [
         links: [
           { label: "Why Spreadsheets Fail at Scale", href: "/resources/why-spreadsheets-fail", desc: "Move beyond static trackers" },
           { label: "Building an Audit-Ready Register", href: "/resources/audit-ready-register", desc: "Data hygiene & mandatory fields" },
-          { label: "Frequently Asked Questions", href: "/faq", desc: "All 10 FAQ topic hubs" },
+          { label: "Frequently Asked Questions", href: "/faq", desc: "9 FAQ topic pages" },
           { label: "Asset Management Glossary", href: "/glossary", desc: "Plain-English terminology" },
           { label: "Contact & Support", href: "/contact", desc: "Send our team a support request" },
         ],

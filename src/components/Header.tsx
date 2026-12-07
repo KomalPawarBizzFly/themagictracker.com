@@ -377,7 +377,7 @@ export function Header() {
                     </Link>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-2">
                       {item.columns
-                        .flatMap((c) => c.links.slice(0, 4))
+                        .flatMap((c) => c.links)
                         .map((link) => (
                           <Link
                             key={link.href}
@@ -386,6 +386,20 @@ export function Header() {
                             className={`flex items-center min-h-11 px-3 rounded-lg text-[15px] text-[var(--text-secondary)] hover:text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] transition-colors motion-reduce:transition-none ${focusRing}`}
                           >
                             {link.label}
+                          </Link>
+                        ))}
+                      {/* The same section indexes the desktop menu links to. */}
+                      {item.columns
+                        .filter((col) => col.hubHref !== item.href)
+                        .map((col) => (
+                          <Link
+                            key={col.hubHref}
+                            href={col.hubHref}
+                            onClick={() => setMobileOpen(false)}
+                            className={`flex items-center gap-1 min-h-11 px-3 rounded-lg text-[15px] font-semibold text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] transition-colors motion-reduce:transition-none ${focusRing}`}
+                          >
+                            {col.hubLabel}
+                            <ArrowRight className="w-4 h-4 shrink-0" />
                           </Link>
                         ))}
                     </div>

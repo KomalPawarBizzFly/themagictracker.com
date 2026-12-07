@@ -12,6 +12,7 @@ import {
 import { ALL_PAGES, PAGE_BY_SLUG } from "@/data/pages";
 import { getRichPageContent } from "@/data/page-content";
 import { COMPARISON_ROWS, HOMEPAGE_FAQS, SITE_CONFIG } from "@/data/site";
+import { breadcrumbsFor, categoryLabel } from "@/data/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaSection } from "@/components/CtaSection";
 import { PricingSection } from "@/components/PricingSection";
@@ -81,13 +82,10 @@ export default async function DynamicMagicTrackerPage({
   );
   const isHub = page.slug === page.parent;
 
-  const breadcrumbItems = [
-    { label: "Home", href: "/" },
-    ...(page.parent !== "/" && page.parent !== page.slug
-      ? [{ label: page.category, href: page.parent }]
-      : []),
-    { label: page.title },
-  ];
+  const breadcrumbItems = breadcrumbsFor(page);
+  // The glossary is not a category hub, so it lists its own term pages.
+  const glossaryTerms =
+    fullSlug === "/glossary" ? ALL_PAGES.filter((p) => p.slug.startsWith("/glossary/")) : [];
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -187,7 +185,7 @@ export default async function DynamicMagicTrackerPage({
           <div className="max-w-3xl space-y-4">
             <span className="eyebrow-pill stagger-rise" style={{ "--i": 0 } as React.CSSProperties}>
               <span className="eyebrow-dot" />
-              {rich.eyebrow} · {page.category}
+              {rich.eyebrow} · {categoryLabel(page.category)}
             </span>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] leading-[1.12] stagger-rise" style={{ "--i": 1 } as React.CSSProperties}>
               {page.h1}
@@ -325,15 +323,15 @@ export default async function DynamicMagicTrackerPage({
             <div className="flex items-center justify-between gap-4 mb-8">
               <div>
                 <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
-                  All pages in {page.category} ({categoryPages.length})
+                  All pages in {categoryLabel(page.category)} ({categoryPages.length})
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
-                  Explore every verified topic in this section.
+                  Explore every topic in this section.
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-muted)] text-xs font-semibold text-[var(--text-primary)]">
                 <Layers className="w-3.5 h-3.5 text-[var(--accent-deep)]" />
-                {categoryPages.length} guides
+                {categoryPages.length} pages
               </span>
             </div>
 
@@ -359,6 +357,33 @@ export default async function DynamicMagicTrackerPage({
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {glossaryTerms.length > 0 && (
+        <section className="py-14 lg:py-16 border-b border-[var(--border-subtle)]">
+          <div className="container-x">
+            <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)] mb-8">
+              Browse glossary terms
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {glossaryTerms.map((term) => (
+                <li key={term.slug}>
+                  <Link href={term.slug} className="card-enterprise h-full p-5 flex flex-col justify-between group">
+                    <div>
+                      <h3 className="font-display text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)] transition-colors">
+                        {term.title}
+                      </h3>
+                      <p className="text-xs text-[var(--text-secondary)] mt-1.5 leading-relaxed">{term.purpose}</p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-deep)]">
+                      Read definitions <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
@@ -467,7 +492,7 @@ export default async function DynamicMagicTrackerPage({
                 >
                   <div>
                     <div className="text-[11px] font-semibold text-[var(--accent-deep)] mb-1">
-                      {rel.category}
+                      {categoryLabel(rel.category)}
                     </div>
                     <h3 className="font-display text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]">
                       {rel.title}

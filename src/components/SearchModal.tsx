@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
+import { categoryLabel } from "@/data/navigation";
 import Link from "next/link";
 import { Search, X, ArrowRight } from "lucide-react";
 import { ALL_PAGES } from "@/data/pages";
@@ -58,6 +59,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       (p) =>
         p.title.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
+        categoryLabel(p.category).toLowerCase().includes(q) ||
         p.purpose.toLowerCase().includes(q) ||
         p.slug.toLowerCase().includes(q)
     ).slice(0, 14);
@@ -120,7 +122,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                       {page.title}
                     </span>
                     <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--bg-muted)] text-[var(--text-secondary)]">
-                      {page.category}
+                      {categoryLabel(page.category)}
                     </span>
                   </div>
                   <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">{page.purpose}</p>
